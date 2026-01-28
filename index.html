@@ -46,6 +46,93 @@
 
     </main>
 
-    
+    <div class="fabRow">
+        <button id="addContact" class="fab" title="Új névjegy">+</button>
+        <button id="toggleView" class="fab secondary" title="Váltás nézet">≡</button>
+    </div>
+
+    <div id="drawer" class="drawer hidden" aria-hidden="true">
+        <div class="drawerInner">
+            <header class="drawerHeader">
+                <h2 id="drawerTitle">Névjegy</h2>
+                <button id="closeDrawer" class="btn">Bezár</button>
+            </header>
+            <section id="contactView" class="contactView">
+            </section>
+        </div>
+    </div>
+
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modalContent">
+            <header class="modalHeader">
+                <h3 id="modalTitle">Új névjegy</h3>
+                <button id="closeModal" class="btn">×</button>
+            </header>
+            <div class="modalBody">
+                <form id="contactForm" class="form hidden">
+                    <fieldset>
+                        <legend>Név</legend>
+                        <div class="row">
+                            <label>Vezetéknév<input name="lastName" required class="input"></label>
+                            <label>Keresztnév<input name="firstName" required class="input"></label>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Telefonszámok</legend>
+                        <div class="row">
+                            <label>Otthoni<input name="phoneHome" class="input" type="tel"></label>
+                            <label>Mobil<input name="phoneMobile" class="input" type="tel"></label>
+                        </div>
+                    </fieldset>
+                    <label>E-mail<input name="email" class="input" type="email"></label>
+                    <label>Lakcím<input name="address" class="input"></label>
+                    <label>Születési dátum<input name="birthday" class="input" type="date"></label>
+                    <label>Megjegyzés<textarea name="note" class="input"></textarea></label>
+
+                    <label>Csoportok</label>
+                    <div id="formGroups" class="formGroups">
+
+                    </div>
+
+                    <div class="formActions">
+                        <button type="submit" class="btn primary">Mentés</button>
+                        <button type="button" id="cancelContact" class="btn">Mégse</button>
+                    </div>
+                </form>
+
+                <form id="groupForm" class="form hidden">
+                    <label>Csoport neve (kötelező)<input name="groupName" required class="input"></label>
+                    <label>Rövid leírás<textarea name="groupDesc" class="input"></textarea></label>
+                    <div class="formActions">
+                        <button type="submit" class="btn primary">Mentés</button>
+                        <button type="button" id="cancelGroup" class="btn">Mégse</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <template id="contactCardTpl">
+        <article class="contactCard">
+            <div class="contactMain">
+                <div class="contactName"></div>
+                <div class="contactSub"></div>
+            </div>
+            <div class="contactActions">
+                <button class="btn small viewContact">Megtekint</button>
+                <button class="btn small editContact">Szerkeszt</button>
+                <button class="btn small danger deleteContact">Töröl</button>
+            </div>
+        </article>
+    </template>
+
+    <template id="groupItemTpl">
+        <li class="groupItem">
+            <div class="groupName"></div>
+            <div class="groupActions">
+                <button class="btn small deleteGroup">Töröl</button>
+            </div>
+        </li>
+    </template>
 </body>
 </html>
