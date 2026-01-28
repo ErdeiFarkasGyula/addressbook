@@ -8,6 +8,74 @@
     <title>Telefonkönyv</title>
 </head>
 <body>
-    
+    <header>
+        <h1>Telefonkönyv</h1>
+    </header>
+    <main>
+        <section id="contact-form-section">
+            <h2>Új Kapcsolat Hozzáadása</h2>
+            <form id="contactForm">
+                <label for="lastName">Vezetéknév:</label>
+                <input type="text" id="lastName" placeholder="Példa" required>
+                <br>
+                <label for="firstName">Keresztnév:</label>
+                <input type="text" id="firstName" placeholder="Peti" required>
+                <br>
+                <label for="homePhone">Otthoni Telefonszám:</label>
+                <input type="tel" id="homePhone" placeholder="+36 1 234 5678">
+                <br>
+                <label for="mobilePhone">Mobil Telefonszám:</label>
+                <input type="tel" id="mobilePhone" placeholder="+36 30 123 4567">
+                <br>
+                <label for="email">Email:</label>
+                <input type="email" id="email" placeholder="peldapeti@gmail.com">
+                <br>
+                <label for="address">Lakcím:</label>
+                <input type="text" id="address" placeholder="1111 Budapest, Példa utca 1.">
+                <br>
+                <label for="birthDate">Születési Dátum:</label>
+                <input type="date" id="birthDate">
+                <br>
+                <label for="notes">Megjegyzés:</label>
+                <textarea id="notes" placeholder="Példás ember"></textarea>
+                <br>
+                <div id="groupCheckboxes"></div>
+                <button type="submit" id="submit">Hozzáadás</button>
+            </form>
+        </section>
+        <section id="group-form-section">
+            <h2>Új Csoport</h2>
+            <form id="groupForm">
+                <label for="groupName">Csoport neve:</label>
+                <input type="text" id="groupName" required>
+                <br>
+                <label for="groupDesc">Leírás:</label>
+                <input type="text" id="groupDesc">
+                <br>
+                <button type="submit" id="addGroup">Csoport hozzáadása</button>
+            </form>
+            <ul id="groupList"></ul>
+        </section>
+        <section id="contactsListSection">
+            <h2>Névjegyek</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Vezetéknév</th>
+                        <th>Keresztnév</th>
+                        <th>Otthoni Telefonszám</th>
+                        <th>Mobil Telefonszám</th>
+                        <th>Email</th>
+                        <th>Lakcím</th>
+                        <th>Születési Dátum</th>
+                        <th>Megjegyzés</th>
+                        <th>Csoport(ok)</th>
+                        <th>Művelet</th>
+                    </tr>
+                </thead>
+                <tbody id="personTableBody"></tbody>
+            </table>
+        </section>
+    </main>
 </body>
 </html>
