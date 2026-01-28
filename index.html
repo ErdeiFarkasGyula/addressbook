@@ -8,6 +8,44 @@
     <title>Telefonkönyv</title>
 </head>
 <body>
+    <header class="appHeader">
+        <div class="title">Telefonkönyv</div>
+        <nav class="viewSwitch" role="tablist" aria-label="Nézetek">
+            <button class="btn viewBtn active" data-view="list" aria-pressed="true" title="Lista">Lista</button>
+            <button class="btn viewBtn" data-view="cards" aria-pressed="false" title="Kártyák">Kártyák</button>
+            <button class="btn viewBtn" data-view="groups" aria-pressed="false" title="Csoportok">Csoportok</button>
+        </nav>
+    </header>
+
+    <main class="appMain">
+        <section class="controls">
+            <div class="searchWrap">
+                <input id="search" class="input" type="search" placeholder="Keresés név, telefonszám, e-mail...">
+            </div>
+            <div class="filterWrap">
+                <label class="small">Szűrés csoport szerint:</label>
+                <div id="groupFilters" class="groupFilters">
+
+                </div>
+                <label class="small"><input id="showUngrouped" type="checkbox"> Csoport nélküli névjegyek</label>
+            </div>
+        </section>
+
+        <section id="contactsList" class="contacts listView" aria-live="polite">
+            <div class="empty">Nincsenek névjegyek. Hozz létre egy újat a + gombbal.</div>
+        </section>
+
+        <aside id="groupsPanel" class="groupsPanel hidden">
+            <div class="groupsHeader">
+                <h3>Csoportok</h3>
+                <button id="newGroupBtn" class="btn">Új csoport</button>
+            </div>
+            <ul id="groupsList" class="groupsList">
+            </ul>
+        </aside>
+
+    </main>
+
     
 </body>
 </html>
