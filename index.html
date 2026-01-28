@@ -3,136 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobiltelefon Címjegyzék</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
-    <title>Telefonkönyv</title>
 </head>
 <body>
-    <header class="appHeader">
-        <div class="title">Telefonkönyv</div>
-        <nav class="viewSwitch" role="tablist" aria-label="Nézetek">
-            <button class="btn viewBtn active" data-view="list" aria-pressed="true" title="Lista">Lista</button>
-            <button class="btn viewBtn" data-view="cards" aria-pressed="false" title="Kártyák">Kártyák</button>
-            <button class="btn viewBtn" data-view="groups" aria-pressed="false" title="Csoportok">Csoportok</button>
+    <header class="header">
+        <h1 class="app-title">Címjegyzék</h1>
+        <nav class="nav">
+            <button class="nav-btn" data-view="list" title="Lista nézet">
+                <span class="icon">📋</span>
+            </button>
+            <button class="nav-btn" data-view="cards" title="Kártya nézet">
+                <span class="icon">🗂️</span>
+            </button>
+            <button class="nav-btn" data-view="groups" title="Csoportok">
+                <span class="icon">👥</span>
+            </button>
         </nav>
     </header>
-
-    <main class="appMain">
-        <section class="controls">
-            <div class="searchWrap">
-                <input id="search" class="input" type="search" placeholder="Keresés név, telefonszám, e-mail...">
+    <main class="main">
+        <section class="search-section">
+            <input id="search" type="search" class="input search-input" placeholder="Keresés név, telefonszám, e-mail...">
+            <div class="filter-groups">
+                <label for="groupFilter">Csoport szűrés:</label>
+                <select id="groupFilter" multiple></select>
+                <label><input id="showUngrouped" type="checkbox"> Csoport nélküli névjegyek</label>
             </div>
-            <div class="filterWrap">
-                <label class="small">Szűrés csoport szerint:</label>
-                <div id="groupFilters" class="groupFilters">
-
+        </section>
+        <section id="contactFormSection" class="form-section">
+            <h2>Új névjegy</h2>
+            <form id="contactForm" autocomplete="off">
+                <div class="form-row">
+                    <input type="text" id="lastName" placeholder="Vezetéknév" required>
+                    <input type="text" id="firstName" placeholder="Keresztnév" required>
                 </div>
-                <label class="small"><input id="showUngrouped" type="checkbox"> Csoport nélküli névjegyek</label>
-            </div>
+                <div class="form-row">
+                    <input type="tel" id="homePhone" placeholder="Otthoni telefonszám">
+                    <input type="tel" id="mobilePhone" placeholder="Mobil telefonszám">
+                </div>
+                <input type="email" id="email" placeholder="E-mail">
+                <input type="text" id="address" placeholder="Lakcím">
+                <input type="date" id="birthDate" placeholder="Születési dátum">
+                <textarea id="notes" placeholder="Megjegyzés"></textarea>
+                <div class="form-row">
+                    <label>Csoportok:</label>
+                    <div id="groupCheckboxes"></div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn primary"><span class="icon">💾</span> Mentés</button>
+                </div>
+            </form>
         </section>
-
-        <section id="contactsList" class="contacts listView" aria-live="polite">
-            <div class="empty">Nincsenek névjegyek. Hozz létre egy újat a + gombbal.</div>
+        <section id="groupFormSection" class="form-section">
+            <h2>Új csoport</h2>
+            <form id="groupForm" autocomplete="off">
+                <input type="text" id="groupName" placeholder="Csoport neve" required>
+                <input type="text" id="groupDesc" placeholder="Leírás">
+                <button type="submit" class="btn secondary"><span class="icon">➕</span> Hozzáadás</button>
+            </form>
+            <ul id="groupList" class="group-list"></ul>
         </section>
-
-        <aside id="groupsPanel" class="groupsPanel hidden">
-            <div class="groupsHeader">
-                <h3>Csoportok</h3>
-                <button id="newGroupBtn" class="btn">Új csoport</button>
-            </div>
-            <ul id="groupsList" class="groupsList">
-            </ul>
-        </aside>
-
+        <section id="contactsListSection" class="contacts-section">
+            <h2>Névjegyek</h2>
+            <div id="contactsView" class="contacts-view"></div>
+        </section>
     </main>
-
-    <div class="fabRow">
-        <button id="addContact" class="fab" title="Új névjegy">+</button>
-        <button id="toggleView" class="fab secondary" title="Váltás nézet">≡</button>
-    </div>
-
-    <div id="drawer" class="drawer hidden" aria-hidden="true">
-        <div class="drawerInner">
-            <header class="drawerHeader">
-                <h2 id="drawerTitle">Névjegy</h2>
-                <button id="closeDrawer" class="btn">Bezár</button>
-            </header>
-            <section id="contactView" class="contactView">
-            </section>
-        </div>
-    </div>
-
-    <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
-        <div class="modalContent">
-            <header class="modalHeader">
-                <h3 id="modalTitle">Új névjegy</h3>
-                <button id="closeModal" class="btn">×</button>
-            </header>
-            <div class="modalBody">
-                <form id="contactForm" class="form hidden">
-                    <fieldset>
-                        <legend>Név</legend>
-                        <div class="row">
-                            <label>Vezetéknév<input name="lastName" required class="input"></label>
-                            <label>Keresztnév<input name="firstName" required class="input"></label>
-                        </div>
-                    </fieldset>
-                    <fieldset>
-                        <legend>Telefonszámok</legend>
-                        <div class="row">
-                            <label>Otthoni<input name="phoneHome" class="input" type="tel"></label>
-                            <label>Mobil<input name="phoneMobile" class="input" type="tel"></label>
-                        </div>
-                    </fieldset>
-                    <label>E-mail<input name="email" class="input" type="email"></label>
-                    <label>Lakcím<input name="address" class="input"></label>
-                    <label>Születési dátum<input name="birthday" class="input" type="date"></label>
-                    <label>Megjegyzés<textarea name="note" class="input"></textarea></label>
-
-                    <label>Csoportok</label>
-                    <div id="formGroups" class="formGroups">
-
-                    </div>
-
-                    <div class="formActions">
-                        <button type="submit" class="btn primary">Mentés</button>
-                        <button type="button" id="cancelContact" class="btn">Mégse</button>
-                    </div>
-                </form>
-
-                <form id="groupForm" class="form hidden">
-                    <label>Csoport neve (kötelező)<input name="groupName" required class="input"></label>
-                    <label>Rövid leírás<textarea name="groupDesc" class="input"></textarea></label>
-                    <div class="formActions">
-                        <button type="submit" class="btn primary">Mentés</button>
-                        <button type="button" id="cancelGroup" class="btn">Mégse</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <template id="contactCardTpl">
-        <article class="contactCard">
-            <div class="contactMain">
-                <div class="contactName"></div>
-                <div class="contactSub"></div>
-            </div>
-            <div class="contactActions">
-                <button class="btn small viewContact">Megtekint</button>
-                <button class="btn small editContact">Szerkeszt</button>
-                <button class="btn small danger deleteContact">Töröl</button>
-            </div>
-        </article>
-    </template>
-
-    <template id="groupItemTpl">
-        <li class="groupItem">
-            <div class="groupName"></div>
-            <div class="groupActions">
-                <button class="btn small deleteGroup">Töröl</button>
-            </div>
-        </li>
-    </template>
+    <footer class="footer">
+        <button id="addContact" class="fab" title="Új névjegy"><span class="icon">＋</span></button>
+        <button id="toggleView" class="fab secondary" title="Nézet váltás"><span class="icon">≡</span></button>
+    </footer>
 </body>
 </html>
